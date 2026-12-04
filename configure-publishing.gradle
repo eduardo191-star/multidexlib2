@@ -34,11 +34,39 @@ ext.configurePom = { pom ->
     }
 }
 
+mavenPublishing {
+    publishToMavenCentral()
+    signAllPublications()
+
+    pom {
+        name = artifactName
+        description = 'Android Dalvik bytecode patcher.'
+        url = 'https://github.com/DexPatcher/dexpatcher-tool'
+        licenses {
+            license {
+                name = 'GNU General Public License (version 3 or later)'
+                url = 'https://www.gnu.org/licenses/gpl.txt'
+            }
+        }
+        developers {
+            developer {
+                name = 'Lanchon'
+                url = 'https://github.com/Lanchon'
+            }
+        }
+        scm {
+            connection = 'scm:git:git://github.com/DexPatcher/dexpatcher-tool.git'
+            developerConnection = 'scm:git:ssh://github.com/DexPatcher/dexpatcher-tool.git'
+            url = 'https://github.com/DexPatcher/dexpatcher-tool'
+        }
+    }
+}
+
 publishing {
     repositories {
         maven {
             name = "GitHubPackages"
-            url = uri("https://maven.pkg.github.com/MorpheApp/multidexlib2")
+            url = uri("https://maven.pkg.github.com/eduardo191-star/multidexlib2")
             credentials {
                 username = System.getenv("GITHUB_ACTOR") ?: project.findProperty("gpr.user").toString()
                 password = System.getenv("GITHUB_TOKEN") ?: project.findProperty("gpr.key").toString()

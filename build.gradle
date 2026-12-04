@@ -10,14 +10,13 @@
 
 plugins {
     id 'java-library'
-    id 'maven-publish'
-    id 'signing'
+    id 'com.vanniktech.maven.publish' version '0.32.0'
 }
 
 // https://github.com/google/smali/issues/100
 def dexlib2Version = 'b6365a84f4'
 
-group = 'app.morphe'
+group = 'io.github.eduardo191-star'
 version = dexlib2Version
 
 ext.mainArtifact = 'multidexlib2'
@@ -46,19 +45,6 @@ dependencies {
 apply from: 'configure-artifacts.gradle'
 
 apply from: 'configure-publishing.gradle'
-
-publishing {
-    publications {
-        gpr(MavenPublication) {
-            artifactId = mainArtifact
-            from components.java
-            pom {
-                name = artifactName
-                configurePom it
-            }
-        }
-    }
-}
 
 apply from: 'check-copyright.gradle'
 
