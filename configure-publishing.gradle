@@ -1,3 +1,5 @@
+import com.vanniktech.maven.publish.SonatypeHost
+
 /*
  * multidexlib2 - Copyright 2015-2020 Rodrigo Balerdi
  * (GNU General Public License version 3 or later)
@@ -35,7 +37,7 @@ ext.configurePom = { pom ->
 }
 
 mavenPublishing {
-    publishToMavenCentral(com.vanniktech.maven.publish.SonatypeHost.CENTRAL_PORTAL)
+    publishToMavenCentral(SonatypeHost.CENTRAL_PORTAL)
     signAllPublications()
 
     pom {
