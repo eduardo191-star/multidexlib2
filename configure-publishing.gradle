@@ -34,34 +34,6 @@ ext.configurePom = { pom ->
     }
 }
 
-mavenPublishing {
-    publishToMavenCentral(com.vanniktech.maven.publish.SonatypeHost.CENTRAL_PORTAL)
-    signAllPublications()
-
-    pom {
-        name = artifactName
-        description = 'Android Dalvik bytecode patcher.'
-        url = 'https://github.com/DexPatcher/dexpatcher-tool'
-        licenses {
-            license {
-                name = 'GNU General Public License (version 3 or later)'
-                url = 'https://www.gnu.org/licenses/gpl.txt'
-            }
-        }
-        developers {
-            developer {
-                name = 'Lanchon'
-                url = 'https://github.com/Lanchon'
-            }
-        }
-        scm {
-            connection = 'scm:git:git://github.com/DexPatcher/dexpatcher-tool.git'
-            developerConnection = 'scm:git:ssh://github.com/DexPatcher/dexpatcher-tool.git'
-            url = 'https://github.com/DexPatcher/dexpatcher-tool'
-        }
-    }
-}
-
 publishing {
     repositories {
         maven {
