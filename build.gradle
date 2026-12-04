@@ -49,6 +49,9 @@ apply from: 'configure-publishing.gradle'
 mavenPublishing {
     publishToMavenCentral(com.vanniktech.maven.publish.SonatypeHost.CENTRAL_PORTAL)
     signAllPublications()
+    // javadoc/sources jars come from withJavadocJar()/withSourcesJar() in configure-artifacts.gradle;
+    // tell vanniktech not to create its own to avoid duplicate artifacts.
+    configure(new com.vanniktech.maven.publish.JavaLibrary(new com.vanniktech.maven.publish.JavadocJar.None(), true))
 
     pom {
         name = artifactName
